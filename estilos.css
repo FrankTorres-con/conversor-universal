@@ -1,0 +1,133 @@
+/* 🔥 BASE PARA PANTALLA COMPLETA */
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f5f7fa;
+}
+
+/* HEADER GENERAL */
+header {
+    background: #2196f3;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* GRID PRINCIPAL DE TARJETAS */
+.grid {
+    min-height: calc(100vh - 140px); /* ocupa toda la pantalla */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+/* TARJETAS CLICKABLE (pantalla principal) */
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
+
+/* TARJETAS DE FORMULARIO (cada conversor) */
+.card-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    margin: 20px auto;
+}
+
+/* INPUTS, SELECTS, TEXTAREA, BUTTONS */
+.card-form input, 
+.card-form select, 
+.card-form button, 
+.card-form textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.card-form button {
+    cursor: pointer;
+    background: #2196f3;
+    color: white;
+    border: none;
+    transition: filter .2s;
+}
+
+.card-form button:hover {
+    filter: brightness(1.15);
+}
+
+.card-form textarea { resize: none; }
+
+/* RESULTADO DESTACADO */
+#resultado {
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    width: 90%;
+    border-radius: 6px;
+    margin-top: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    font-weight: bold;
+}
+
+/* HISTORIAL */
+#historial {
+    width: 90%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: none;
+}
+
+/* LINKS */
+a {
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2196f3;
+    font-weight: bold;
+}
+
+/* COLORES PARA TARJETAS PRINCIPAL */
+.dinero { background: #ff6347 }
+.longitud { background: #3cb371 }
+.peso { background: #ffa500 }
+.temperatura { background: #ff6384 }
+.volumen { background: #7b68ee }
+.tiempo { background: #00bfff }
+.energia { background: #8a2be2 }
+.velocidad { background: #4682b4 }
+.area { background: #607d8b }
+.numeros { background: #ffd700; color:#000 }
+.almacenamiento { background: #cd5c5c }
+.angulos { background: #ff8c00 }

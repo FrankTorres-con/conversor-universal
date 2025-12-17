@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Conversor de Ángulos</title>
+<style>
+html,body{height:100%;margin:0;font-family:"Segoe UI",sans-serif;background:#f5f7fa;display:flex;flex-direction:column;}
+header{background:#ff8c00;color:#fff;padding:25px;text-align:center;font-size:24px;font-weight:bold;}
+main{flex:1;display:flex;justify-content:center;align-items:center;}
+.card{background:white;border-radius:15px;padding:30px;width:90%;max-width:500px;box-shadow:0 8px 20px rgba(0,0,0,0.2);display:flex;flex-direction:column;align-items:center;}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px;}
+button{width:48%;padding:12px;margin:5px 1%;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;transition: transform .2s, filter .2s;}
+button:hover{transform:scale(1.05);filter:brightness(1.15);}
+#convertirBtn{background:#ff8c00;color:#fff;}
+#limpiarBtn{background:#ffa500;color:#000;}
+#copiarBtn{background:#ff7f50;color:#fff;}
+#copiarHistorialBtn{background:#f0ad4e;color:#000;}
+#exportarBtn{background:#ff4500;color:#fff;}
+#resultado{margin-top:15px;background:black;color:#fff;padding:15px;width:100%;border-radius:8px;text-align:center;font-size:18px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+#historial{margin-top:15px;width:100%;resize:none;border-radius:8px;padding:10px;font-size:14px;border:1px solid #ccc;height:120px;}
+a{margin-top:15px;text-decoration:none;color:#ff8c00;font-weight:bold;}
+.info{font-size:14px;font-style:italic;margin-bottom:5px;}
+</style>
+</head>
+<body>
+<header>📐 Conversor de Ángulos</header>
+<main>
+<div class="card">
+<input type="number" id="valor" placeholder="Ingresa un valor">
+
+<select id="origen"></select>
+<p id="infoOrigen" class="info"></p>
+
+<select id="destino"></select>
+<p id="infoDestino" class="info"></p>
+
+<div style="display:flex;width:100%;justify-content:space-between;">
+<button id="convertirBtn">Convertir</button>
+<button id="limpiarBtn">Limpiar</button>
+</div>
+
+<div style="display:flex;width:100%;justify-content:space-between;">
+<button id="copiarBtn">Copiar Resultado</button>
+<button id="copiarHistorialBtn">Copiar Historial</button>
+<button id="exportarBtn">Exportar Historial</button>
+</div>
+
+<h3 id="resultado">Resultado:</h3>
+<textarea id="historial" readonly placeholder="Historial de conversiones"></textarea>
+<a href="index.html">⬅ Volver</a>
+</div>
+</main>
+
+<script>
+const sistemas = {
+  "°":"Grados",
+  "rad":"Radianes",
+  "gon":"Grados centesimales",
+  "′":"Minutos de ángulo",
+  "″":"Segundos de ángulo",
+  "rev":"Revoluciones completas"
+};
+
+const factores = {
+  "°":1, "rad":Math.PI/180, "gon":0.9, "′":1/60, "″":1/3600, "rev":360
+};
+
+let historial = [];
+
+function llenarSelects(){
+  const origen = document.getElementById("origen");
+  const destino = document.getElementById("destino");
+  for(let key in sistemas){
+    origen.add(new Option(key,key));
+    destino.add(new Option(key,key));
+  }
+}
+
+function actualizarInfo(){
+  const origen = document.getElementById("origen").value;
+  const destino = document.getElementById("destino").value;
+  document.getElementById("infoOrigen").innerText = `${origen} – ${sistemas[origen]}`;
+  document.getElementById("infoDestino").innerText = `${destino} – ${sistemas[destino]}`;
+}
+
+function convertir(){
+  const valor = parseFloat(document.getElementById("valor").value);
+  const origen = document.getElementById("origen").value;
+  const destino = document.getElementById("destino").value;
+  if(isNaN(valor)){document.getElementById("resultado").innerText="⚠️ Valor inválido"; return;}
+
+  const grados = valor * factores[origen]; // a grados
+  const resultado = grados / factores[destino];
+
+  const texto = `${valor} ${origen} (${sistemas[origen]}) → ${resultado} ${destino} (${sistemas[destino]})`;
+  document.getElementById("resultado").innerText = texto;
+
+  historial.unshift(texto);
+  if(historial.length>15) historial.pop();
+  actualizarHistorial();
+}
+
+function limpiar(){
+  document.getElementById("valor").value="";
+  document.getElementById("resultado").innerText="Resultado:";
+}
+
+function actualizarHistorial(){
+  document.getElementById("historial").value = historial.join("\n");
+}
+
+function copiarResultado(){
+  navigator.clipboard.writeText(document.getElementById("resultado").innerText);
+  alert("Resultado copiado");
+}
+
+function copiarHistorial(){
+  if(!historial.length){alert("Historial vacío"); return;}
+  navigator.clipboard.writeText(historial.join("\n"));
+  alert("Historial copiado");
+}
+
+function exportarHistorial(){
+  if(!historial.length){alert("Historial vacío"); return;}
+  const blob = new Blob(["Historial de Ángulos\n----------------------\n"+historial.join("\n")],{type:"text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download="historial_angulos.txt";
+  a.click();
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+  llenarSelects();
+  actualizarInfo();
+  document.getElementById("convertirBtn").addEventListener("click",convertir);
+  document.getElementById("limpiarBtn").addEventListener("click",limpiar);
+  document.getElementById("copiarBtn").addEventListener("click",copiarResultado);
+  document.getElementById("copiarHistorialBtn").addEventListener("click",copiarHistorial);
+  document.getElementById("exportarBtn").addEventListener("click",exportarHistorial);
+  document.getElementById("origen").addEventListener("change",actualizarInfo);
+  document.getElementById("destino").addEventListener("change",actualizarInfo);
+});
+</script>
+</body>
+</html>

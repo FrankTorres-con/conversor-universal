@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Longitud</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h1 { text-align: center; margin-top: 20px; }
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        input, select, button, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button { cursor: pointer; background: #2196f3; color: white; border: none; }
+        button:hover { filter: brightness(1.1); }
+        textarea { resize: none; }
+        #resultado { background: #e6e6e6; padding: 10px; width: 90%; border-radius: 6px; margin-top: 10px; text-align: center; }
+        a { margin-top: 10px; text-decoration: none; color: #2196f3; }
+    </style>
+</head>
+<body>
+
+<h1>📏 Conversor de Longitud</h1>
+
+<div class="card">
+    <input type="number" id="valor" placeholder="Ingresa un valor">
+
+    <select id="origen" onchange="actualizarInfo()">
+        <option value="m">m</option>
+        <option value="km">km</option>
+        <option value="cm">cm</option>
+        <option value="mm">mm</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+        <option value="yd">yd</option>
+        <option value="mi">mi</option>
+        <option value="nmi">nmi</option>
+    </select>
+
+    <select id="destino" onchange="actualizarInfo()">
+        <option value="m">m</option>
+        <option value="km">km</option>
+        <option value="cm">cm</option>
+        <option value="mm">mm</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+        <option value="yd">yd</option>
+        <option value="mi">mi</option>
+        <option value="nmi">nmi</option>
+    </select>
+
+    <p id="infoOrigen"></p>
+    <p id="infoDestino"></p>
+
+    <button id="convertirBtn">Convertir</button>
+<button id="limpiarBtn">Limpiar</button>
+<button id="copiarBtn">Copiar Resultado</button>
+<button id="exportarBtn">Exportar Historial</button>
+
+
+    <h3 id="resultado">Resultado:</h3>
+
+    <h3>📜 Historial</h3>
+    <textarea id="historial" rows="6" readonly></textarea>
+
+    <br>
+    <a href="index.html">⬅ Volver</a>
+</div>
+
+<script src="longitud.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    actualizarInfo();
+
+    document.getElementById("convertirBtn").addEventListener("click", convertir);
+    document.getElementById("limpiarBtn").addEventListener("click", limpiar);
+    document.getElementById("copiarBtn").addEventListener("click", copiarResultado);
+    document.getElementById("exportarBtn").addEventListener("click", exportarHistorial);
+});
+</script>
+
+</body>
+</html>
